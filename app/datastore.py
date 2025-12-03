@@ -29,3 +29,19 @@ class DataStore:
             # ← this will be caught higher up and turned into a 500
             raise KeyError(f"Item {item_id} not found")
         del self._items[item_id]
+
+    def search(self, query):
+        """Search items by name substring (case-insensitive).
+        
+        Args:
+            query: Search term. If empty or None, returns all items.
+            
+        Returns:
+            List of items whose name contains the query (case-insensitive).
+        """
+        if not query:
+            return self.get_all()
+        
+        query_lower = query.lower()
+        return [item for item in self._items.values() 
+                if query_lower in item["name"].lower()]
